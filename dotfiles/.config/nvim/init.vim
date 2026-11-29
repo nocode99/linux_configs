@@ -54,8 +54,6 @@ set autoread
 
 set grepprg=rg\ --vimgrep
 
-" Paste: this is actually typed <C-/>, but term nvim thinks this is <C-_>
-set pastetoggle=<C-_>
 
 " Don't timeout on mappings
 set notimeout
@@ -128,10 +126,10 @@ function! s:packager_init(packager) abort
   call a:packager.add('https://github.com/kristijanhusak/vim-packager', {'type': 'opt'})
 
   " Autocompletion And IDE Features:
-  call a:packager.add('https://github.com/neoclide/coc.nvim.git', {'do': 'yarn install --frozen-lockfile'})
+  call a:packager.add('https://github.com/neoclide/coc.nvim.git', {'branch': 'release'})
 
   " TreeSitter:
-  call a:packager.add('https://github.com/nvim-treesitter/nvim-treesitter.git', {'do': ':TSUpdate'})
+  call a:packager.add('https://github.com/nvim-treesitter/nvim-treesitter.git', {'branch': 'master', 'do': ':TSUpdate'})
   call a:packager.add('https://github.com/lewis6991/spellsitter.nvim.git')
   call a:packager.add('https://github.com/nvim-treesitter/playground.git')
   call a:packager.add('https://github.com/windwp/nvim-ts-autotag.git')

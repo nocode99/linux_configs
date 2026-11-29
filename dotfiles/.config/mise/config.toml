@@ -1,22 +1,21 @@
 [tools]
-"cargo:fd-find" = "latest"
-"cargo:ripgrep" = "latest"
-"cargo:tree-sitter-cli" = "latest"
+fd = "latest"
+ripgrep = "latest"
+tree-sitter = "latest"
 awscli = "latest"
 azure-cli = "2.50.0"
 github-cli = "latest"
-go = "1.19.3"
+go = "latest"
 granted = "latest"
 kubectl = "1.34"
 lsd = "1.1.2"
-neovim = "0.10.0"
+neovim = "latest"
 poetry = "latest"
 ruby = "3.3.4"
-rust = "1.79.0"
+rust = "latest"
 terraform = "1.7.5"
 terraform-ls = "latest"
 tflint = "latest"
-tmux = "3.5a"
 vault = "1.17.2+ent"
 yarn = "4.3.1"
 zoxide = "latest"
@@ -25,7 +24,8 @@ terragrunt = "latest"
 helm = "latest"
 gcloud = "latest"
 node = "22.10.0"
-python = "3.12.5"
+python = "3.12"
+uv = "latest"
 k9s = "latest"
 delta = "latest"
 argocd = "latest"
@@ -43,3 +43,47 @@ env_shell_expand = true
 
 [tool_alias.node.versions]
 latest = '20'
+
+# Homebrew packages installed by mise directly (no Homebrew install needed)
+# apply with: mise bootstrap packages apply
+[bootstrap.brew]
+adopt = true  # keep apps already in /Applications instead of replacing them
+
+[bootstrap.packages]
+# formulae -> /opt/homebrew
+"brew:bash-completion@2" = "latest"  # sourced from .zshrc
+"brew:bat" = "latest"
+"brew:direnv" = "latest"
+"brew:fzf" = "latest"
+"brew:libpq" = "latest"              # psql; PSQL_PATH in .zshrc
+"brew:tmux" = "latest"
+# casks -> /Applications, ~/Library/Fonts
+"brew-cask:kitty" = "latest"
+"brew-cask:hammerspoon" = "latest"
+"brew-cask:font-hack-nerd-font" = "latest"
+
+# dotfiles: stow-style, each file in linux_configs/dotfiles/ is symlinked to
+# the same path under ~ (directories are created, not linked, so things like
+# nvim plugin installs don't end up in the repo)
+# apply with: mise dot apply
+[dotfile_groups.home]
+root = "~/src/linux_configs/dotfiles"
+target = "~"
+mode = "symlink-each"
+
+[env]
+# gcloud's installer otherwise picks up macOS's system python 3.9 and fails
+CLOUDSDK_PYTHON = "{{env.HOME}}/.local/share/mise/installs/python/3.12/bin/python3"
+
+# runs last in `mise bootstrap`; safe to re-run
+[tasks.bootstrap]
+description = "Install tmux and neovim plugin managers and plugins"
+run = """
+export PATH=/opt/homebrew/bin:$PATH  # brew tmux
+[ -d ~/.tmux/plugins/tpm ] || git clone --depth 1 https://github.com/tmux-plugins/tpm ~/.tmux/plugins/tpm
+~/.tmux/plugins/tpm/bin/install_plugins
+[ -d ~/.config/nvim/pack/packager/opt/vim-packager ] || git clone --depth 1 https://github.com/kristijanhusak/vim-packager ~/.config/nvim/pack/packager/opt/vim-packager
+# first install only: PackagerInstall never quits when there's nothing to install;
+# afterwards update plugins with :PackagerUpdate inside nvim
+[ -d ~/.config/nvim/pack/packager/start ] || nvim --headless -c "PackagerInstall {'on_finish': 'qa'}"
+"""

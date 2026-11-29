@@ -1,3 +1,11 @@
-.PHONY: install
+.PHONY: install preview status
+
+# everything is declared in dotfiles/.config/mise/config.toml
 install:
-	ansible-playbook playbook.yml -l localhost
+	mise bootstrap
+
+preview:
+	mise bootstrap --dry-run
+
+status:
+	mise bootstrap status

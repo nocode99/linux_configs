@@ -120,7 +120,7 @@ zi light-mode for \
     zdharma-continuum/zinit-annex-rust
 ### End of Zinit's installer chunk
 
-zinit light zdharma/fast-syntax-highlighting
+zinit light zdharma-continuum/fast-syntax-highlighting
 zinit light paulirish/git-open
 zinit ice depth"1" # git clone depth
 zinit light romkatv/powerlevel10k
@@ -203,7 +203,13 @@ if [[ "$OSTYPE" == *"linux"* ]]; then
 elif [[ "$OSTYPE" == *"darwin"* ]]; then
   bindkey "\e[1;3D" backward-word # ⌥←
   bindkey "\e[1;3C" forward-word # ⌥→
-  _evalcache /opt/homebrew/bin/brew shellenv
+  # brew formulae are installed by `mise bootstrap packages` (no brew binary),
+  # so set up what `brew shellenv` would have
+  export HOMEBREW_PREFIX=/opt/homebrew
+  path=($HOMEBREW_PREFIX/bin $HOMEBREW_PREFIX/sbin $path)
+  fpath=($HOMEBREW_PREFIX/share/zsh/site-functions $fpath)
+  export MANPATH="$HOMEBREW_PREFIX/share/man${MANPATH+:$MANPATH}:"
+  export INFOPATH="$HOMEBREW_PREFIX/share/info:${INFOPATH:-}"
   alias kvpn='/Applications/Pritunl.app/Contents/Resources/pritunl-client start mcn --mode=ovpn'
   alias stopvpn='/Applications/Pritunl.app/Contents/Resources/pritunl-client stop mcn'
   export GPG_TTY=$TTY
@@ -280,7 +286,10 @@ if [ -d $HOME/autocompleters ]; then
 fi
 
 #mise
-_evalcache mise activate zsh
+# not _evalcache: `mise activate` output embeds the current $PATH, so caching it
+# freezes PATH at cache time and drops anything added earlier in this file
+# ~/.local/bin isn't on PATH yet at this point in a fresh login shell
+eval "$(${commands[mise]:-$HOME/.local/bin/mise} activate zsh)"
 
 # kubernetes settings
 alias k=kubecolor
@@ -355,7 +364,6 @@ fi
 # EXPORT
 ###############################################################################
 export EDITOR=${commands[nvim]}
-export TERM=screen-256color
 export ANSIBLE_COW_SELECTION='tux'
 export TF_PLUGIN_CACHE_DIR="$HOME/.terraform.d/plugin-cache"
 export MANPAGER='nvim +Man!'
@@ -384,7 +392,7 @@ PSQL_PATH="/opt/homebrew/opt/libpq/bin"
 # ASDF_SHIMS="$HOME/.asdf/shims"
 
 # export PATH=$PATH:$CARGO_ROOT:$LOCAL_ROOT:$POETRY_ROOT:$ASDF_SHIMS:$KNOT_ROOT:$HOME/.serverless/bin:/usr/local/sbin
-export PATH=$PATH:$CARGO_ROOT:$LOCAL_ROOT:$POETRY_ROOT:$KNOT_ROOT:$PSQL_PATH:$HOME/.serverless/bin:/usr/local/sbin
+export PATH=$PATH:$CARGO_ROOT:$LOCAL_ROOT:$PSQL_PATH:$HOME/.serverless/bin:/usr/local/sbin
 
 typeset -aU path
 
