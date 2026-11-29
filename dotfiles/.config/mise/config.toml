@@ -60,8 +60,11 @@ adopt = true  # keep apps already in /Applications instead of replacing them
 "brew:tmux" = "latest"
 # casks -> /Applications, ~/Library/Fonts
 "brew-cask:kitty" = "latest"
-"brew-cask:hammerspoon" = "latest"
 "brew-cask:font-hack-nerd-font" = "latest"
+"brew-cask:middle" = "latest"
+"brew-cask:rectangle-pro" = "latest"
+"brew-cask:karabiner-elements" = "latest"
+"brew-cask:flameshot" = "latest"
 
 # dotfiles: stow-style, each file in linux_configs/dotfiles/ is symlinked to
 # the same path under ~ (directories are created, not linked, so things like
@@ -71,6 +74,7 @@ adopt = true  # keep apps already in /Applications instead of replacing them
 root = "~/src/linux_configs/dotfiles"
 target = "~"
 mode = "symlink-each"
+exclude = ["/.config/karabiner"]  # linked as a whole directory under [dotfiles]
 
 [env]
 # gcloud's installer otherwise picks up macOS's system python 3.9 and fails
@@ -88,3 +92,8 @@ export PATH=/opt/homebrew/bin:$PATH  # brew tmux
 # afterwards update plugins with :PackagerUpdate inside nvim
 [ -d ~/.config/nvim/pack/packager/start ] || nvim --headless -c "PackagerInstall {'on_finish': 'qa'}"
 """
+
+[dotfiles]
+# Karabiner rewrites karabiner.json and won't see edits through a file
+# symlink, so link the whole directory instead of each file
+"~/.config/karabiner" = { source = "~/src/linux_configs/dotfiles/.config/karabiner", mode = "symlink" }

@@ -1,6 +1,6 @@
 # linux_configs
 
-My terminal setup (zsh, tmux, neovim, kitty, Hammerspoon) for macOS on Apple
+My terminal and app setup (zsh, tmux, neovim, kitty, Mac apps) for macOS on Apple
 Silicon. Everything is declared in one file,
 [`dotfiles/.config/mise/config.toml`](dotfiles/.config/mise/config.toml), and
 applied by [mise](https://mise.jdx.dev):
