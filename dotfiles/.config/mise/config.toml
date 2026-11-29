@@ -6,7 +6,7 @@ awscli = "latest"
 azure-cli = "2.50.0"
 github-cli = "latest"
 go = "latest"
-granted = "latest"
+"github:fwdcloudsec/granted" = { version = "latest", postinstall = 'ln -sf granted "$MISE_TOOL_INSTALL_PATH/assumego"' }
 kubectl = "1.34"
 lsd = "1.1.2"
 neovim = "latest"
@@ -35,6 +35,7 @@ claude = "latest"
 kube-linter = "0.8.3"
 actionlint = "latest"
 bun = "latest"
+dotnet = "latest"
 
 [settings]
 experimental = true
