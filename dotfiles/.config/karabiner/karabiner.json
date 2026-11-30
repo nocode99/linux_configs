@@ -19,7 +19,7 @@
                                 },
                                 "to": [
                                     {
-                                        "shell_command": "pgrep -x flameshot >/dev/null || { open -g -a Flameshot; sleep 1; }; /Applications/Flameshot.app/Contents/MacOS/flameshot gui"
+                                        "shell_command": "open -n -a Flameshot --args gui"
                                     }
                                 ]
                             }

@@ -57,6 +57,7 @@ adopt = true  # keep apps already in /Applications instead of replacing them
 "brew:direnv" = "latest"
 "brew:fzf" = "latest"
 "brew:libpq" = "latest"              # psql; PSQL_PATH in .zshrc
+"brew:omlahore/tap/removemacai" = "latest"   # turn off Apple Intelligence
 "brew:tmux" = "latest"
 # casks -> /Applications, ~/Library/Fonts
 "brew-cask:kitty" = "latest"
@@ -65,6 +66,7 @@ adopt = true  # keep apps already in /Applications instead of replacing them
 "brew-cask:rectangle-pro" = "latest"
 "brew-cask:karabiner-elements" = "latest"
 "brew-cask:flameshot" = "latest"
+"brew-cask:protonvpn" = "latest"
 
 # dotfiles: stow-style, each file in linux_configs/dotfiles/ is symlinked to
 # the same path under ~ (directories are created, not linked, so things like
