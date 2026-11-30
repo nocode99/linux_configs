@@ -84,7 +84,7 @@ CLOUDSDK_PYTHON = "{{env.HOME}}/.local/share/mise/installs/python/3.12/bin/pytho
 
 # runs last in `mise bootstrap`; safe to re-run
 [tasks.bootstrap]
-description = "Install tmux and neovim plugin managers and plugins"
+description = "Install tmux and neovim plugins; add Flameshot as a login item"
 run = """
 export PATH=/opt/homebrew/bin:$PATH  # brew tmux
 [ -d ~/.tmux/plugins/tpm ] || git clone --depth 1 https://github.com/tmux-plugins/tpm ~/.tmux/plugins/tpm
@@ -93,6 +93,8 @@ export PATH=/opt/homebrew/bin:$PATH  # brew tmux
 # first install only: PackagerInstall never quits when there's nothing to install;
 # afterwards update plugins with :PackagerUpdate inside nvim
 [ -d ~/.config/nvim/pack/packager/start ] || nvim --headless -c "PackagerInstall {'on_finish': 'qa'}"
+# start Flameshot at login; its own global shortcut (Cmd+Shift+X) takes the screenshot
+osascript -e 'tell application "System Events" to if not (exists login item "Flameshot") then make login item at end with properties {path:"/Applications/Flameshot.app", hidden:true}' >/dev/null
 """
 
 [dotfiles]

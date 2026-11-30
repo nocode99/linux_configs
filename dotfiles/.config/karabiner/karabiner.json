@@ -4,28 +4,6 @@
             "complex_modifications": {
                 "rules": [
                     {
-                        "description": "CMD+SHIFT+x to take a screenshot with Flameshot",
-                        "manipulators": [
-                            {
-                                "type": "basic",
-                                "from": {
-                                    "key_code": "x",
-                                    "modifiers": {
-                                        "mandatory": [
-                                            "command",
-                                            "shift"
-                                        ]
-                                    }
-                                },
-                                "to": [
-                                    {
-                                        "shell_command": "open -n -a Flameshot --args gui"
-                                    }
-                                ]
-                            }
-                        ]
-                    },
-                    {
                         "description": "CTRL+SHIFT+CMD+f to restart Flameshot",
                         "manipulators": [
                             {
