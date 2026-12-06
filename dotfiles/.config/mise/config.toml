@@ -89,6 +89,9 @@ run = """
 export PATH=/opt/homebrew/bin:$PATH  # brew tmux
 [ -d ~/.tmux/plugins/tpm ] || git clone --depth 1 https://github.com/tmux-plugins/tpm ~/.tmux/plugins/tpm
 ~/.tmux/plugins/tpm/bin/install_plugins
+# python host for neovim (g:python3_host_prog in init.vim)
+[ -x ~/.local/share/nvim/venv/bin/python ] || uv venv -q --python 3.12 ~/.local/share/nvim/venv
+uv pip install -q --python ~/.local/share/nvim/venv/bin/python pynvim
 [ -d ~/.config/nvim/pack/packager/opt/vim-packager ] || git clone --depth 1 https://github.com/kristijanhusak/vim-packager ~/.config/nvim/pack/packager/opt/vim-packager
 # first install only: PackagerInstall never quits when there's nothing to install;
 # afterwards update plugins with :PackagerUpdate inside nvim

@@ -860,7 +860,8 @@ command! Preview call s:preview()
 " Package: misc global var config {{{
 
 " Languages: configure location of host
-let g:python3_host_prog = "$HOME/.local/share/mise/installs/python/latest/bin/python"
+" dedicated venv with pynvim, created by `mise run bootstrap`
+let g:python3_host_prog = expand('~/.local/share/nvim/venv/bin/python')
 let g:loaded_node_provider = 0
 let g:loaded_ruby_provider = 0
 let g:loaded_perl_provider = 0
