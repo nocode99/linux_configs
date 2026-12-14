@@ -1,7 +1,7 @@
 [tools]
 fd = "latest"
 ripgrep = "latest"
-tree-sitter = "latest"
+tree-sitter = "0.27.2"
 awscli = "latest"
 azure-cli = "2.50.0"
 github-cli = "latest"
