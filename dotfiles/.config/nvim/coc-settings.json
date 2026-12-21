@@ -20,6 +20,7 @@
   "vimlsp.suggest.fromRuntimepath": true,
   "vimlsp.indexes.count": 50,
   "java.enabled": false,
+  "ltex.java.path": "/Users/nocode/.local/share/mise/installs/java/temurin-21",
   "rust-client.rlsPath": "rls",
   "rust-client.channel": "stable",
   "list.normalMappings": {

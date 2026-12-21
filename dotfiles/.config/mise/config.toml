@@ -13,7 +13,7 @@ neovim = "latest"
 poetry = "latest"
 ruby = "3.3.4"
 rust = "latest"
-terraform = "1.7.5"
+terraform = "1.17.3"
 terraform-ls = "latest"
 tflint = "latest"
 vault = "1.17.2+ent"
@@ -36,6 +36,8 @@ kube-linter = "0.8.3"
 actionlint = "latest"
 bun = "latest"
 dotnet = "latest"
+"github:Genymobile/scrcpy" = "latest"
+java = "temurin-21"
 
 [settings]
 experimental = true
