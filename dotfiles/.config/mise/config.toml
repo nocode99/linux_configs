@@ -78,7 +78,7 @@ adopt = true  # keep apps already in /Applications instead of replacing them
 root = "~/src/linux_configs/dotfiles"
 target = "~"
 mode = "symlink-each"
-exclude = ["/.config/karabiner"]  # linked as a whole directory under [dotfiles]
+exclude = ["/.config/karabiner", "/.config/mise/conf.d"]  # karabiner: linked as a whole directory under [dotfiles]; conf.d: linked by other repos
 
 [env]
 # gcloud's installer otherwise picks up macOS's system python 3.9 and fails
