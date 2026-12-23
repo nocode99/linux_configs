@@ -399,6 +399,9 @@ typeset -aU path
 (( $+commands[direnv] )) && _evalcache direnv hook zsh
 (( $+commands[zoxide] )) && _evalcache zoxide init zsh --cmd j
 
+# machine-specific settings, never committed
+include ~/.zshrc.local
+
 [[ -f ~/.p10k.zsh ]] && source ~/.p10k.zsh
 
 if [ ! -z $ZPROF ]; then
